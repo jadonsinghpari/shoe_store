@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLE — Premium Footwear</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --dark: #1a1a1a;
+    --accent: #c8a96e;
+    --accent2: #e07a5f;
+    --light-gray: #eae6df;
+    --mid-gray: #888;
+    --white: #fff;
+    --shadow: 0 8px 40px rgba(0,0,0,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 900; letter-spacing: 6px;
+    color: var(--dark);
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--dark); font-size: 13px;
+    font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-actions { display: flex; gap: 20px; align-items: center; }
+  .nav-actions button {
+    background: none; border: none; cursor: pointer;
+    font-size: 20px; color: var(--dark); transition: color .2s;
+  }
+  .nav-actions button:hover { color: var(--accent2); }
+  .cart-count {
+    position: relative; display: inline-block;
+  }
+  .cart-badge {
+    position: absolute; top: -8px; right: -10px;
+    background: var(--accent2); color: #fff;
+    font-size: 10px; font-weight: 700; border-radius: 50%;
+    width: 18px; height: 18px; display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, #e8d5b0 0%, transparent 60%),
+                linear-gradient(135deg, var(--cream) 0%, #ede8df 100%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 560px; }
+  .hero-tag {
+    display: inline-block; background: var(--accent2); color: #fff;
+    font-size: 11px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; padding: 6px 16px; border-radius: 2px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 7vw, 96px);
+    line-height: 1.0;
+    font-weight: 900;
+    margin-bottom: 24px;
+    color: var(--dark);
+  }
+  .hero h1 em { color: var(--accent); font-style: italic; }
+  .hero p {
+    font-size: 16px; color: var(--mid-gray); line-height: 1.7;
+    max-width: 400px; margin-bottom: 40px;
+  }
+  .hero-cta {
+    display: flex; gap: 16px; align-items: center;
+  }
+  .btn-primary {
+    background: var(--dark); color: #fff;
+    border: none; padding: 16px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; cursor: pointer;
+    border-radius: 2px; transition: background .2s, transform .15s;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-ghost {
+    background: none; border: 2px solid var(--dark); color: var(--dark);
+    padding: 14px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; cursor: pointer;
+    border-radius: 2px; transition: all .2s;
+  }
+  .btn-ghost:hover { background: var(--dark); color: #fff; }
+  .hero-shoe {
+    position: absolute; right: -40px; bottom: 0; top: 0;
+    width: 55%; display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+  }
+  .hero-shoe-svg {
+    width: 100%; max-width: 700px;
+    filter: drop-shadow(0 30px 60px rgba(0,0,0,0.18));
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-20px) rotate(-3deg); }
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-bar {
+    background: var(--dark); padding: 14px 0; overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; gap: 60px; white-space: nowrap;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-track span {
+    font-size: 12px; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--accent);
+    flex-shrink: 0;
+  }
+  .marquee-track span.dot { color: var(--accent2); }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 100px 48px; }
+  .section-header { margin-bottom: 60px; }
+  .section-label {
+    display: inline-block;
+    font-size: 11px; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700; line-height: 1.1;
+  }
+
+  /* ── FILTERS ── */
+  .filter-bar {
+    display: flex; gap: 10px; margin-bottom: 48px; flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: none; border: 2px solid #ddd; color: var(--mid-gray);
+    padding: 9px 22px; border-radius: 30px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    transition: all .2s; letter-spacing: .5px;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    border-color: var(--dark); background: var(--dark); color: #fff;
+  }
+
+  /* ── PRODUCT GRID ── */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 32px;
+  }
+  .product-card {
+    background: #fff; border-radius: 4px;
+    overflow: hidden; cursor: pointer;
+    transition: transform .3s, box-shadow .3s;
+    position: relative;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+  }
+  .product-img {
+    width: 100%; aspect-ratio: 4/3;
+    background: var(--light-gray);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .product-img svg { width: 65%; height: 65%; transition: transform .4s; }
+  .product-card:hover .product-img svg { transform: scale(1.08) rotate(-2deg); }
+  .product-badge {
+    position: absolute; top: 14px; left: 14px;
+    background: var(--accent2); color: #fff;
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 2px;
+  }
+  .wishlist-btn {
+    position: absolute; top: 12px; right: 12px;
+    background: #fff; border: none; width: 36px; height: 36px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.12);
+    transition: transform .2s;
+  }
+  .wishlist-btn:hover { transform: scale(1.15); }
+  .wishlist-btn.liked { color: #e07a5f; }
+  .product-info { padding: 20px; }
+  .product-brand {
+    font-size: 10px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--mid-gray); margin-bottom: 4px;
+  }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700; margin-bottom: 8px;
+  }
+  .product-colors { display: flex; gap: 6px; margin-bottom: 14px; }
+  .color-dot {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1.5px #ccc; cursor: pointer;
+    transition: transform .15s;
+  }
+  .color-dot:hover { transform: scale(1.2); }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .product-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700;
+  }
+  .product-price .original {
+    font-size: 14px; color: var(--mid-gray);
+    text-decoration: line-through; margin-right: 6px;
+    font-family: 'DM Sans', sans-serif; font-weight: 400;
+  }
+  .add-btn {
+    background: var(--dark); color: #fff; border: none;
+    width: 40px; height: 40px; border-radius: 50%;
+    font-size: 22px; cursor: pointer; transition: background .2s, transform .15s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .add-btn:hover { background: var(--accent2); transform: scale(1.1); }
+
+  /* ── FEATURES STRIP ── */
+  .features-strip {
+    background: var(--dark); padding: 70px 48px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+  }
+  .feature { display: flex; gap: 18px; align-items: flex-start; }
+  .feature-icon { font-size: 32px; flex-shrink: 0; }
+  .feature-title {
+    font-family: 'Playfair Display', serif; font-size: 16px;
+    font-weight: 700; color: #fff; margin-bottom: 6px;
+  }
+  .feature-desc { font-size: 13px; color: #888; line-height: 1.6; }
+
+  /* ── CART SIDEBAR ── */
+  .cart-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.4);
+    z-index: 200; opacity: 0; pointer-events: none;
+    transition: opacity .3s;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+  .cart-sidebar {
+    position: fixed; top: 0; right: -420px; bottom: 0;
+    width: 420px; background: #fff; z-index: 201;
+    display: flex; flex-direction: column;
+    transition: right .35s cubic-bezier(.4,0,.2,1);
+    box-shadow: -8px 0 40px rgba(0,0,0,.1);
+  }
+  .cart-sidebar.open { right: 0; }
+  .cart-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 28px; border-bottom: 1px solid var(--light-gray);
+  }
+  .cart-head h2 {
+    font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700;
+  }
+  .close-cart {
+    background: none; border: none; font-size: 24px; cursor: pointer;
+    color: var(--mid-gray); transition: color .2s;
+  }
+  .close-cart:hover { color: var(--accent2); }
+  .cart-items { flex: 1; overflow-y: auto; padding: 20px 28px; }
+  .cart-empty {
+    text-align: center; padding: 60px 20px; color: var(--mid-gray);
+  }
+  .cart-empty .empty-icon { font-size: 52px; margin-bottom: 16px; }
+  .cart-empty p { font-size: 15px; }
+  .cart-item {
+    display: flex; gap: 16px; padding: 16px 0;
+    border-bottom: 1px solid var(--light-gray); align-items: center;
+  }
+  .cart-item-img {
+    width: 72px; height: 72px; border-radius: 4px;
+    background: var(--light-gray);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .cart-item-img svg { width: 80%; height: 80%; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .cart-item-meta { font-size: 12px; color: var(--mid-gray); margin-bottom: 8px; }
+  .cart-item-qty { display: flex; align-items: center; gap: 10px; }
+  .qty-btn {
+    width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #ddd;
+    background: none; cursor: pointer; font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .2s;
+  }
+  .qty-btn:hover { background: var(--dark); color: #fff; border-color: var(--dark); }
+  .qty-val { font-weight: 600; font-size: 14px; min-width: 20px; text-align: center; }
+  .cart-item-price { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 16px; }
+  .remove-item {
+    background: none; border: none; cursor: pointer;
+    color: #bbb; font-size: 16px; transition: color .2s;
+  }
+  .remove-item:hover { color: var(--accent2); }
+  .cart-foot { padding: 20px 28px; border-top: 1px solid var(--light-gray); }
+  .cart-subtotal {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px;
+  }
+  .cart-subtotal span { font-size: 14px; color: var(--mid-gray); }
+  .cart-subtotal strong { font-family: 'Playfair Display', serif; font-size: 22px; }
+  .cart-shipping { font-size: 12px; color: var(--mid-gray); margin-bottom: 20px; }
+  .checkout-btn {
+    width: 100%; background: var(--dark); color: #fff;
+    border: none; padding: 18px; font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; cursor: pointer; border-radius: 2px;
+    transition: background .2s;
+  }
+  .checkout-btn:hover { background: var(--accent2); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--dark); color: #fff;
+    padding: 14px 28px; border-radius: 4px;
+    font-size: 14px; font-weight: 500; z-index: 300;
+    transition: transform .35s cubic-bezier(.4,0,.2,1);
+    box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); color: #aaa; padding: 60px 48px 32px;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+    margin-bottom: 48px;
+  }
+  .footer-brand .nav-logo { color: #fff; display: block; margin-bottom: 16px; }
+  .footer-brand p { font-size: 13px; line-height: 1.7; max-width: 260px; }
+  .footer-col h4 {
+    font-family: 'Playfair Display', serif; color: #fff;
+    font-size: 15px; margin-bottom: 18px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a {
+    text-decoration: none; color: #888; font-size: 13px;
+    transition: color .2s;
+  }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-bottom {
+    border-top: 1px solid #333; padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: #555;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 120px 24px 60px; }
+    .hero-shoe { display: none; }
+    section { padding: 70px 24px; }
+    .features-strip { padding: 50px 24px; }
+    footer { padding: 50px 24px 28px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .cart-sidebar { width: 100%; right: -100%; }
+    .cart-sidebar.open { right: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SOLE</div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="scrollToShop()">Shop</a></li>
+    <li><a href="#">Collections</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button title="Search">🔍</button>
+    <button class="cart-count" onclick="openCart()" title="Cart">
+      🛒 <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="hero-tag">New Season — 2025</span>
+    <h1>Step Into <em>Pure</em> Style</h1>
+    <p>Discover footwear crafted for the ones who walk with intention. Premium materials, timeless silhouettes, worn every day.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="scrollToShop()">Shop Collection</button>
+      <button class="btn-ghost">Lookbook</button>
+    </div>
+  </div>
+  <div class="hero-shoe">
+    <svg class="hero-shoe-svg" viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg">
+      <!-- Sneaker silhouette -->
+      <ellipse cx="350" cy="370" rx="250" ry="20" fill="rgba(0,0,0,0.08)"/>
+      <!-- Sole -->
+      <path d="M80 320 Q120 340 350 345 Q580 340 620 320 Q600 360 350 365 Q100 360 80 320Z" fill="#2d2d2d"/>
+      <!-- Midsole -->
+      <path d="M95 300 Q150 320 350 325 Q550 320 605 300 Q600 320 620 320 Q580 340 350 345 Q120 340 80 320 Q90 310 95 300Z" fill="#fff"/>
+      <!-- Upper body -->
+      <path d="M100 200 Q130 160 220 150 Q300 140 380 155 Q460 165 520 185 Q570 205 595 240 Q610 260 605 300 Q550 320 350 325 Q150 320 95 300 Q88 260 100 200Z" fill="#c8a96e"/>
+      <!-- Toe box -->
+      <path d="M100 200 Q110 180 150 165 Q190 152 220 150 Q260 148 280 158 Q260 170 230 185 Q180 205 140 220 Q115 230 100 235Z" fill="#b8944e"/>
+      <!-- Lace area -->
+      <path d="M230 155 Q300 145 370 152 Q440 160 490 180 Q460 170 400 165 Q340 162 280 163 Q255 164 230 155Z" fill="#e8c88e"/>
+      <!-- Laces -->
+      <path d="M260 165 Q320 160 390 165" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M255 178 Q320 173 395 178" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M252 191 Q320 186 398 191" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M255 204 Q320 199 395 204" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- Heel counter -->
+      <path d="M520 185 Q575 210 595 240 Q600 265 598 290 Q575 295 560 275 Q545 240 535 210 Q528 195 520 185Z" fill="#b8944e"/>
+      <!-- Brand mark -->
+      <text x="430" y="280" font-family="Georgia,serif" font-size="32" font-weight="bold" fill="rgba(255,255,255,0.25)" transform="rotate(-12,430,280)">SOLE</text>
+      <!-- Tongue -->
+      <path d="M280 163 Q300 145 340 142 Q360 141 380 150 Q360 155 340 158 Q310 160 280 163Z" fill="#d4aa7a"/>
+    </svg>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Free Shipping Over ₹4999</span><span class="dot">✦</span>
+    <span>New Arrivals Weekly</span><span class="dot">✦</span>
+    <span>Premium Materials</span><span class="dot">✦</span>
+    <span>Easy 30-Day Returns</span><span class="dot">✦</span>
+    <span>Handcrafted Quality</span><span class="dot">✦</span>
+    <span>Free Shipping Over ₹4999</span><span class="dot">✦</span>
+    <span>New Arrivals Weekly</span><span class="dot">✦</span>
+    <span>Premium Materials</span><span class="dot">✦</span>
+    <span>Easy 30-Day Returns</span><span class="dot">✦</span>
+    <span>Handcrafted Quality</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- SHOP SECTION -->
+<section id="shop">
+  <div class="section-header" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+    <div>
+      <span class="section-label">Our Collection</span>
+      <h2 class="section-title">Featured Styles</h2>
+    </div>
+    <div style="font-size:13px;color:var(--mid-gray);" id="resultCount"></div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProducts('All', this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('Sneakers', this)">Sneakers</button>
+    <button class="filter-btn" onclick="filterProducts('Boots', this)">Boots</button>
+    <button class="filter-btn" onclick="filterProducts('Loafers', this)">Loafers</button>
+    <button class="filter-btn" onclick="filterProducts('Sandals', this)">Sandals</button>
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- FEATURES -->
+<div class="features-strip">
+  <div class="feature">
+    <span class="feature-icon">🚚</span>
+    <div>
+      <div class="feature-title">Free Shipping</div>
+      <div class="feature-desc">On all orders above ₹4,999. Fast dispatch within 24 hours.</div>
+    </div>
+  </div>
+  <div class="feature">
+    <span class="feature-icon">♻️</span>
+    <div>
+      <div class="feature-title">Easy Returns</div>
+      <div class="feature-desc">30-day hassle-free return policy. No questions asked.</div>
+    </div>
+  </div>
+  <div class="feature">
+    <span class="feature-icon">🔒</span>
+    <div>
+      <div class="feature-title">Secure Checkout</div>
+      <div class="feature-desc">256-bit SSL encryption on every transaction.</div>
+    </div>
+  </div>
+  <div class="feature">
+    <span class="feature-icon">⭐</span>
+    <div>
+      <div class="feature-title">Premium Quality</div>
+      <div class="feature-desc">Curated materials and craftsmanship on every pair.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="nav-logo">SOLE</span>
+      <p>Premium footwear for those who move through life with style and purpose. Crafted with care, designed to last.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Sneakers</a></li>
+        <li><a href="#">Boots</a></li>
+        <li><a href="#">Loafers</a></li>
+        <li><a href="#">Sandals</a></li>
+        <li><a href="#">New Arrivals</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 SOLE Footwear. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Service</span>
+  </div>
+</footer>
+
+<!-- CART OVERLAY & SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head">
+    <h2>Your Cart</h2>
+    <button class="close-cart" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="empty-icon">👟</div>
+      <p>Your cart is empty.<br>Add some great shoes!</p>
+    </div>
+  </div>
+  <div class="cart-foot" id="cartFoot" style="display:none;">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <strong id="cartTotal">₹0</strong>
+    </div>
+    <div class="cart-shipping">Free shipping on orders above ₹4,999</div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──
+const products = [
+  {
+    id:1, brand:'SOLE Originals', name:'Urban Runner Pro',
+    price:5999, original:7499, category:'Sneakers',
+    colors:['#1a1a1a','#c8a96e','#fff'],
+    badge:'New',
+    svg:`<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="100" cy="108" rx="80" ry="6" fill="rgba(0,0,0,0.1)"/>
+      <path d="M25 70 Q40 50 80 45 Q120 40 150 55 Q170 65 175 80 Q170 95 100 98 Q30 95 25 70Z" fill="#1a1a1a"/>
+      <path d="M25 70 Q30 55 60 48 Q80 44 85 50 Q70 58 55 68 Q40 77 30 82Z" fill="#333"/>
+      <path d="M85 50 Q120 43 150 55 Q140 52 110 54 Q95 55 85 50Z" fill="#c8a96e"/>
+      <path d="M90 53 Q120 49 148 57" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M88 62 Q120 58 148 66" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M90 71 Q118 67 146 74" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    </svg>`
+  },
+  {
+    id:2, brand:'Heritage', name:'Classic Chelsea Boot',
+    price:8499, original:null, category:'Boots',
+    colors:['#5c3d2e','#1a1a1a'],
+    badge:null,
+    svg:`<svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="100" cy="130" rx="75" ry="6" fill="rgba(0,0,0,0.1)"/>
+      <rect x="40" y="30" width="120" height="80" rx="8" fill="#5c3d2e"/>
+      <path d="M30 95 Q40 110 100 115 Q160 110 170 95 Q160 125 100 128 Q40 125 30 95Z" fill="#3d2416"/>
+      <rect x="45" y="95" width="110" height="15" rx="3" fill="#2d1a0e"/>
+      <ellipse cx="55" cy="50" rx="10" ry="12" fill="#7a5540"/>
+      <ellipse cx="145" cy="50" rx="10" ry="12" fill="#7a5540"/>
+      <rect x="63" y="35" width="74" height="50" rx="4" fill="#6b4632"/>
+      <path d="M65 55 Q100 50 135 55" stroke="#c8a96e" stroke-width="2" fill="none"/>
+      <text x="72" y="75" font-family="serif" font-size="12" fill="rgba(255,255,255,0.3)" font-style="italic">Chelsea</text>
+    </svg>`
+  },
+  {
+    id:3, brand:'Breeze', name:'Slip-On Loafer',
+    price:4299, original:5500, category:'Loafers',
+    colors:['#c8a96e','#8b7355','#2d2d2d'],
+    badge:'Sale',
+    svg:`<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="100" cy="110" rx="78" ry="6" fill="rgba(0,0,0,0.1)"/>
+      <path d="M22 68 Q30 50 80 44 Q140 38 165 58 Q175 70 170 88 Q150 100 100 103 Q40 100 22 80Z" fill="#c8a96e"/>
+      <path d="M22 68 Q28 52 65 46 Q80 43 82 50 Q65 56 50 66 Q35 75 28 82Z" fill="#b8944e"/>
+      <path d="M90 47 Q130 42 158 56" stroke="#8b7355" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M85 56 Q130 51 162 65" stroke="#8b7355" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M22 80 Q40 95 100 98 Q160 95 170 88 Q160 105 100 108 Q40 105 22 80Z" fill="#2d2d2d"/>
+      <ellipse cx="100" cy="48" rx="20" ry="8" fill="#a08040" opacity="0.5"/>
+    </svg>`
+  },
+  {
+    id:4, brand:'Drift', name:'Summer Slide Sandal',
+    price:2499, original:null, category:'Sandals',
+    colors:['#e07a5f','#fff','#1a1a1a'],
+    badge:'New',
+    svg:`<svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="100" cy="100" rx="72" ry="7" fill="rgba(0,0,0,0.1)"/>
+      <path d="M28 80 Q40 90 100 93 Q160 90 172 80 Q155 100 100 103 Q45 100 28 80Z" fill="#2d2d2d"/>
+      <rect x="30" y="68" width="140" height="16" rx="8" fill="#e8e8e8"/>
+      <path d="M55 68 Q80 45 110 50 Q130 53 145 68" stroke="#e07a5f" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M55 68 Q80 45 110 50 Q130 53 145 68" stroke="#c85a3f" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.4"/>
+    </svg>`
+  },
+  {
+    id:5, brand:'SOLE Sport', name:'Air Mesh Trainer',
+    price:6799, original:8200, category:'Sneakers',
+    colors:['#fff','#e07a5f','#1a1a1a'],
+    badge:'Sale',
+    svg:`<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="100" cy="110" rx="80" ry="6" fill="rgba(0,0,0,0.1)"/>
+      <path d="M20 72 Q35 50 80 44 Q130 38 162 57 Q178 68 175 88 Q155 100 100 103 Q35 100 20 82Z" fill="#f0f0f0"/>
+      <path d="M20 72 Q28 55 65 47 Q82 43 84 50 Q68 58 52 68 Q36 78 26 86Z" fill="#ddd"/>
+      <path d="M80 46 Q120 41 155 56" stroke="#e07a5f" stroke-width="3" fill="none"/>
+      <path d="M78 57 Q120 52 158 66" stroke="#e07a5f" stroke-width="2.5" fill="none"/>
+      <path d="M78 67 Q118 62 156 75" stroke="#e07a5f" stroke-width="2" fill="none"/>
+      <path d="M20 82 Q40 98 100 100 Q160 98 175 88 Q162 107 100 110 Q38 107 20 82Z" fill="#1a1a1a"/>
+      <path d="M20 82 Q38 90 100 92 Q162 90 175 88" fill="#e07a5f"/>
+    </svg>`
+  },
+  {
+    id:6, brand:'Terrain', name:'Hiking Boot',
+    price:9999, original:null, category:'Boots',
+    colors:['#6b5a3e','#3d4a2d','#8b7355'],
+    badge:null,
+    svg:`<svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="100" cy="130" rx="76" ry="7" fill="rgba(0,0,0,0.15)"/>
+      <rect x="38" y="20" width="124" height="90" rx="6" fill="#6b5a3e"/>
+      <path d="M30 95 Q38 108 100 112 Q162 108 170 95 Q160 125 100 128 Q40 125 30 95Z" fill="#3d2e1a"/>
+      <rect x="34" y="95" width="132" height="18" rx="3" fill="#2d2010"/>
+      <rect x="38" y="113" width="124" height="8" rx="2" fill="#1a1208"/>
+      <path d="M55 35 Q100 28 145 35" stroke="#4d3c28" stroke-width="3" fill="none"/>
+      <path d="M52 48 Q100 41 148 48" stroke="#c8a96e" stroke-width="2.5" fill="none"/>
+      <path d="M50 61 Q100 54 150 61" stroke="#c8a96e" stroke-width="2.5" fill="none"/>
+      <path d="M50 74 Q100 67 150 74" stroke="#c8a96e" stroke-width="2" fill="none"/>
+      <path d="M50 87 Q100 80 150 87" stroke="#c8a96e" stroke-width="2" fill="none"/>
+      <rect x="42" y="55" width="12" height="35" rx="2" fill="#7a6a50"/>
+      <rect x="146" y="55" width="12" height="35" rx="2" fill="#7a6a50"/>
+    </svg>`
+  },
+  {
+    id:7, brand:'Breeze', name:'Woven Mule',
+    price:3299, original:4000, category:'Sandals',
+    colors:['#d4aa7a','#fff'],
+    badge:'Sale',
+    svg:`<svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="100" cy="101" rx="73" ry="6" fill="rgba(0,0,0,0.1)"/>
+      <path d="M27 78 Q38 90 100 93 Q162 90 173 78 Q160 100 100 103 Q40 100 27 78Z" fill="#2d2d2d"/>
+      <rect x="29" y="67" width="142" height="14" rx="6" fill="#e8e0d0"/>
+      <path d="M50 67 Q60 48 90 45 Q110 43 130 50 Q145 56 150 67" fill="none" stroke="#d4aa7a" stroke-width="12" stroke-linecap="round"/>
+      <!-- woven pattern -->
+      <path d="M55 67 Q65 52 85 47" stroke="#c09050" stroke-width="2.5" fill="none"/>
+      <path d="M65 67 Q75 53 95 47" stroke="#c09050" stroke-width="2.5" fill="none"/>
+      <path d="M75 67 Q85 54 105 48" stroke="#c09050" stroke-width="2.5" fill="none"/>
+      <path d="M85 67 Q95 55 115 50" stroke="#c09050" stroke-width="2.5" fill="none"/>
+      <path d="M95 67 Q105 56 125 52" stroke="#c09050" stroke-width="2.5" fill="none"/>
+      <path d="M105 67 Q113 58 133 55" stroke="#c09050" stroke-width="2.5" fill="none"/>
+    </svg>`
+  },
+  {
+    id:8, brand:'SOLE Originals', name:'Court Classic',
+    price:5499, original:null, category:'Sneakers',
+    colors:['#fff','#1a1a1a','#c8a96e'],
+    badge:'Bestseller',
+    svg:`<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="100" cy="110" rx="79" ry="6" fill="rgba(0,0,0,0.1)"/>
+      <path d="M21 70 Q32 50 80 44 Q130 38 160 55 Q176 66 172 88 Q152 100 100 103 Q35 100 21 82Z" fill="#f8f8f8"/>
+      <path d="M21 70 Q28 53 65 47 Q80 43 82 50 Q65 58 50 68 Q35 76 27 84Z" fill="#eeeeee"/>
+      <path d="M21 82 Q40 96 100 98 Q160 96 172 88 Q162 106 100 109 Q38 106 21 82Z" fill="#1a1a1a"/>
+      <path d="M21 82 Q40 88 100 89 Q160 88 172 88" fill="#c8a96e"/>
+      <path d="M80 46 Q115 41 152 55" stroke="#1a1a1a" stroke-width="2" fill="none"/>
+      <path d="M79 57 Q116 52 154 64" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>
+      <path d="M79 67 Q114 62 153 73" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>
+      <circle cx="86" cy="44" r="4" fill="#c8a96e"/>
+      <circle cx="100" cy="42" r="4" fill="#c8a96e"/>
+      <circle cx="114" cy="42" r="4" fill="#c8a96e"/>
+    </svg>`
+  }
+];
+
+// ── STATE ──
+let cart = [];
+let wishlist = new Set();
+let currentFilter = 'All';
+
+// ── RENDER PRODUCTS ──
+function renderProducts(filter) {
+  const grid = document.getElementById('productGrid');
+  const count = document.getElementById('resultCount');
+  const filtered = filter === 'All' ? products : products.filter(p => p.category === filter);
+  count.textContent = `${filtered.length} styles`;
+
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card" data-id="${p.id}">
+      <div class="product-img">
+        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+        <button class="wishlist-btn ${wishlist.has(p.id)?'liked':''}" onclick="toggleWishlist(${p.id},event)">
+          ${wishlist.has(p.id)?'❤️':'🤍'}
+        </button>
+        ${p.svg}
+      </div>
+      <div class="product-info">
+        <div class="product-brand">${p.brand}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-colors">
+          ${p.colors.map(c=>`<span class="color-dot" style="background:${c}"></span>`).join('')}
+        </div>
+        <div class="product-footer">
+          <div class="product-price">
+            ${p.original ? `<span class="original">₹${p.original.toLocaleString()}</span>` : ''}
+            ₹${p.price.toLocaleString()}
+          </div>
+          <button class="add-btn" onclick="addToCart(${p.id},event)" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── FILTER ──
+function filterProducts(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+// ── WISHLIST ──
+function toggleWishlist(id, e) {
+  e.stopPropagation();
+  if (wishlist.has(id)) {
+    wishlist.delete(id);
+    showToast('Removed from wishlist');
+  } else {
+    wishlist.add(id);
+    showToast('Added to wishlist ❤️');
+  }
+  renderProducts(currentFilter);
+}
+
+// ── CART ──
+function addToCart(id, e) {
+  if(e) e.stopPropagation();
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(i => i.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ ...product, qty: 1 });
+  }
+  updateCartUI();
+  showToast(`${product.name} added to cart ✓`);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  updateCartUI();
+  renderCartItems();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) removeFromCart(id);
+  else { updateCartUI(); renderCartItems(); }
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s,i) => s + i.qty, 0);
+  document.getElementById('cartBadge').textContent = total;
+  renderCartItems();
+}
+
+function renderCartItems() {
+  const el = document.getElementById('cartItems');
+  const foot = document.getElementById('cartFoot');
+  if (cart.length === 0) {
+    el.innerHTML = `<div class="cart-empty"><div class="empty-icon">👟</div><p>Your cart is empty.<br>Add some great shoes!</p></div>`;
+    foot.style.display = 'none';
+    return;
+  }
+  foot.style.display = 'block';
+  el.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-img">${item.svg}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-meta">${item.brand}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <span class="qty-val">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+        <button class="remove-item" onclick="removeFromCart(${item.id})">✕</button>
+        <span class="cart-item-price">₹${(item.price * item.qty).toLocaleString()}</span>
+      </div>
+    </div>
+  `).join('');
+
+  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  document.getElementById('cartTotal').textContent = `₹${total.toLocaleString()}`;
+}
+
+function openCart() {
+  document.getElementById('cartSidebar').classList.add('open');
+  document.getElementById('cartOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  renderCartItems();
+}
+
+function closeCart() {
+  document.getElementById('cartSidebar').classList.remove('open');
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function checkout() {
+  if(cart.length === 0) return;
+  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  closeCart();
+  showToast(`🎉 Order of ₹${total.toLocaleString()} placed! Thank you!`);
+  cart = [];
+  updateCartUI();
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ── SCROLL ──
+function scrollToShop() {
+  document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ── INIT ──
+renderProducts('All');
+</script>
+</body>
+</html>
